@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Already Installed – Fix for Claude Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .help-hero {
+        background-color: var(--color-dark);
+        padding: 4rem 0 2rem;
+        text-align: center;
+        color: var(--color-light);
+      }
+      .help-hero h1 {
+        font-family: var(--font-serif);
+        font-size: 2.5rem;
+        color: var(--color-gold);
+        margin-bottom: 0.75rem;
+      }
+      .help-hero p {
+        font-size: 1.1rem;
+        opacity: 0.85;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .help-body {
+        background-color: var(--color-light);
+        padding: 3rem 0;
+      }
+      .help-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        padding: 2rem;
+        margin-bottom: 2rem;
+      }
+      .help-card h2 {
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        color: var(--color-dark);
+        margin-bottom: 1rem;
+      }
+      .help-card p, .help-card li {
+        font-size: 0.95rem;
+        color: #444;
+        line-height: 1.7;
+        margin-bottom: 0.5rem;
+      }
+      .help-card ol, .help-card ul {
+        padding-left: 1.5rem;
+      }
+      .help-card li {
+        margin-bottom: 0.4rem;
+      }
+      code, .mono {
+        font-family: 'Courier New', monospace;
+        background: #f0eee9;
+        padding: 0.15rem 0.4rem;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: var(--color-accent);
+        word-break: break-all;
+      }
+      .path-block {
+        background: #f0eee9;
+        border-left: 3px solid var(--color-accent);
+        padding: 0.75rem 1rem;
+        border-radius: 0 6px 6px 0;
+        margin: 0.75rem 0;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        color: #333;
+      }
+      .badge-note {
+        display: inline-block;
+        background: var(--color-gold);
+        color: var(--color-dark);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0.2rem 0.6rem;
+        border-radius: 3px;
+        margin-right: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="help-hero">
+      <div class="container" style="padding: 1rem 0;">
+        <h1>Git is Installed — Now What?</h1>
+        <p>
+          Claude Code shows an "Install Git" prompt even when Git for Windows is
+          already on your machine. Here's how to fix it in under two minutes.
+        </p>
+      </div>
+    </div>
+
+    <section class="help-body">
+      <div class="container" style="padding: 2rem 0;">
+
+        <div class="help-card">
+          <h2>Why does this happen?</h2>
+          <p>
+            Claude Code needs <strong>Git Bash</strong> (<code>bash.exe</code>), not
+            just the <code>git.exe</code> command. On Windows, Git for Windows ships
+            both, but the app may not find <code>bash.exe</code> automatically if it
+            was installed to a non-default location or if the <code>PATH</code> was
+            not updated during setup.
+          </p>
+        </div>
+
+        <div class="help-card">
+          <h2>Fix: set <code>CLAUDE_CODE_GIT_BASH_PATH</code></h2>
+          <p>
+            Tell Claude Code exactly where <code>bash.exe</code> lives by setting
+            the environment variable <code>CLAUDE_CODE_GIT_BASH_PATH</code>.
+          </p>
+          <ol>
+            <li>
+              <strong>Find your <code>bash.exe</code>.</strong> It is typically at
+              one of these paths:
+              <div class="path-block">C:\Program Files\Git\bin\bash.exe</div>
+              <div class="path-block">C:\Program Files (x86)\Git\bin\bash.exe</div>
+              <div class="path-block">C:\Users\&lt;YourName&gt;\AppData\Local\Programs\Git\bin\bash.exe</div>
+              You can also confirm by running <code>where bash</code> in PowerShell or
+              Command Prompt.
+            </li>
+            <li>
+              <strong>Open System Environment Variables.</strong>
+              Press <code>Win + R</code>, type <code>sysdm.cpl</code>, press Enter →
+              Advanced tab → Environment Variables.
+            </li>
+            <li>
+              Under <em>User variables</em> click <strong>New</strong> and enter:
+              <ul>
+                <li>Variable name: <code>CLAUDE_CODE_GIT_BASH_PATH</code></li>
+                <li>Variable value: the full path from step 1 (e.g.
+                  <code>C:\Program Files\Git\bin\bash.exe</code>)</li>
+              </ul>
+            </li>
+            <li>Click <strong>OK</strong> on every open dialog, then
+              <strong>fully restart Claude Code</strong>. The prompt should not
+              appear again.
+            </li>
+          </ol>
+        </div>
+
+        <div class="help-card">
+          <h2>Quick PowerShell one-liner</h2>
+          <p>
+            If you prefer the command line, open PowerShell as Administrator and run:
+          </p>
+          <div class="path-block">
+            [System.Environment]::SetEnvironmentVariable(<br>
+            &nbsp;&nbsp;"CLAUDE_CODE_GIT_BASH_PATH",<br>
+            &nbsp;&nbsp;"C:\Program Files\Git\bin\bash.exe",<br>
+            &nbsp;&nbsp;"User"<br>
+            )
+          </div>
+          <p>
+            Replace the path if your Git installation is elsewhere. Then restart
+            Claude Code.
+          </p>
+        </div>
+
+        <div class="help-card">
+          <h2>Git not actually installed?</h2>
+          <p>
+            <span class="badge-note">Optional</span>
+            If Git for Windows is genuinely missing, download it from
+            <strong>git-scm.com</strong> and run the installer. During setup, choose
+            <em>"Git from the command line and also from 3rd-party software"</em> so
+            that the <code>PATH</code> is updated automatically.
+          </p>
+        </div>
+
+        <div class="help-card">
+          <h2>Still not working?</h2>
+          <ul>
+            <li>Double-check the path: paste it into File Explorer to confirm
+              <code>bash.exe</code> exists at that exact location.</li>
+            <li>Make sure you set a <em>User</em> variable (not a System variable),
+              unless Claude Code is running as a different user.</li>
+            <li>After changing environment variables, close every Claude Code window
+              and reopen the app — a partial restart is not enough.</li>
+            <li>If you use a portable or custom Git installation (e.g. from Scoop or
+              winget), point the variable at that installation's
+              <code>bash.exe</code>.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+  </body>
+</html>
